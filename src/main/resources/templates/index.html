@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Course List</title>
+</head>
+<body>
+<center>
+    <h2>Course Registration System</h2>
+    <a href ="/showNewCourseForm">Add New Course</a></br>
+    <table border="1">
+        <tr>
+            <td>Id</td>
+            <td>Course Name</td>
+            <td>Description</td>
+            <td>Instructor</td>
+            <td>Action</td>
+        </tr>
+        <tr th:each="course:${listCourse}">
+            <td th:text="${course.id}"></td>
+            <td th:text="${course.courseName}"></td>
+            <td th:text="${course.description}"></td>
+            <td th:text="${course.instructor}"></td>
+            <td>
+                <a th:href="@{/showFormForUpdate/{id}(id=${course.id})}">Edit</a>
+                <a th:href="@{/deleteCourse/{id}(id=${course.id})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</center>
+</body>
+</html>
